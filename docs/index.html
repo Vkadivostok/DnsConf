@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио веб-разработчика | Демо-сайты премиум-класса</title>
+    <meta name="description" content="Интерактивный шоукейс демонстрационных сайтов с уникальным дизайном и сложной логикой на чистом JS. Строительство, Детейлинг, Спа, Курсы, Доставка еды.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #0b0f19;
+            --bg-card: rgba(17, 24, 39, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --accent: #6366f1;
+            --accent-gradient: linear-gradient(135deg, #6366f1, #a855f7);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Glow Backgrounds */
+        body::before {
+            content: '';
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        body::after {
+            content: '';
+            position: absolute;
+            bottom: 10%;
+            right: -10%;
+            width: 60vw;
+            height: 60vw;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.1) 0%, transparent 70%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Header section */
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #818cf8;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 3rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #f3f4f6, #9ca3af);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h1 span {
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 650px;
+            margin: 0 auto;
+            font-weight: 300;
+        }
+
+        /* Grid */
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+
+        /* Card styles */
+        .portfolio-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .portfolio-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius-lg);
+            padding: 1.5px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 100%);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(99, 102, 241, 0.05);
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+            background-color: #111827;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover .card-img {
+            transform: scale(1.08);
+        }
+
+        .card-img-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(11, 15, 25, 0.9) 0%, transparent 60%);
+            z-index: 1;
+        }
+
+        .card-category {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(11, 15, 25, 0.75);
+            border: 1px solid var(--border-glass);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #c084fc;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .card-content {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .card-title {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .card-desc {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .feature-list {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .feature-item::before {
+            content: '✦';
+            color: var(--accent);
+            margin-right: 8px;
+            font-weight: bold;
+        }
+
+        .card-btn {
+            display: block;
+            text-align: center;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-glass);
+            color: var(--text-primary);
+            padding: 12px 20px;
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .portfolio-card:hover .card-btn {
+            background: var(--accent-gradient);
+            border-color: transparent;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            border-top: 1px solid var(--border-glass);
+            padding: 40px 24px 20px;
+            margin-top: 80px;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive design Adjustments */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            .showcase-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="badge">Портфолио Веб-Разработчика</div>
+            <h1>Шоукейс <span>демо-сайтов</span></h1>
+            <p>Коллекция посадочных страниц премиум-класса с интерактивным функционалом, разработанных на чистом коде (HTML, CSS, JS) без конструкторов и фреймворков.</p>
+        </header>
+
+        <!-- Cards Grid -->
+        <div class="showcase-grid">
+            
+            <!-- Card 1: NordicWood -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <span class="card-category">Строительство</span>
+                    <img src="./demo-nordicwood/assets/house_hero.png" alt="NordicWood" class="card-img">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">NordicWood</h3>
+                    <p class="card-desc">Премиум-лендинг для компании по возведению скандинавских каркасных домов. Стиль Glassmorphism с поддержкой смены тем.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">Динамический переключатель тем (Dark / Light)</li>
+                        <li class="feature-item">Интерактивный сметный калькулятор под ключ</li>
+                        <li class="feature-item">Фильтрация проектов каталога на лету</li>
+                    </ul>
+                    <a href="./demo-nordicwood/index.html" target="_blank" class="card-btn">Открыть демо</a>
+                </div>
+            </div>
+
+            <!-- Card 2: ApexDetailing -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <span class="card-category">Авто / Детейлинг</span>
+                    <img src="./demo-apexdetailing/assets/detailing_hero.png" alt="ApexDetailing" class="card-img">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">ApexDetailing</h3>
+                    <p class="card-desc">Футуристический лендинг детейлинг-студии спорткаров в стиле Cyber-Dark с неоновыми красными акцентами.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">Слайдер сравнения полировки «До / После»</li>
+                        <li class="feature-item">Расчет стоимости с коэффициентом класса авто</li>
+                        <li class="feature-item">Интерактивная форма записи на сеанс</li>
+                    </ul>
+                    <a href="./demo-apexdetailing/index.html" target="_blank" class="card-btn">Открыть демо</a>
+                </div>
+            </div>
+
+            <!-- Card 3: AuraSpa -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <span class="card-category">Бьюти / Спа</span>
+                    <img src="./demo-auraspa/assets/spa_hero.png" alt="AuraSpa" class="card-img">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">AuraSpa</h3>
+                    <p class="card-desc">Нежный и изысканный сайт спа-салона в стиле Warm Pastels & Gold с использованием шрифта Playfair Display.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">Интерактивная панель выбора мастеров</li>
+                        <li class="feature-item">Динамическое изменение процедур мастера</li>
+                        <li class="feature-item">Калькулятор времени и стоимости сеанса</li>
+                    </ul>
+                    <a href="./demo-auraspa/index.html" target="_blank" class="card-btn">Открыть демо</a>
+                </div>
+            </div>
+
+            <!-- Card 4: ApexDesign -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <span class="card-category">Образование</span>
+                    <img src="./demo-apexdesign/assets/design_hero.png" alt="ApexDesign" class="card-img">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">ApexDesign</h3>
+                    <p class="card-desc">Высококонверсионный лендинг курса по UI/UX веб-дизайну с контрастной неоново-розовой палитрой.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">Плавный аккордеон учебного плана</li>
+                        <li class="feature-item">Калькулятор беспроцентной рассрочки</li>
+                        <li class="feature-item">Захват лидов и сбор заявок на обучение</li>
+                    </ul>
+                    <a href="./demo-apexdesign/index.html" target="_blank" class="card-btn">Открыть демо</a>
+                </div>
+            </div>
+
+            <!-- Card 5: ApexPizza -->
+            <div class="portfolio-card">
+                <div class="card-img-wrapper">
+                    <span class="card-category">Доставка еды</span>
+                    <img src="./demo-apexpizza/assets/pizza_hero.png" alt="ApexPizza" class="card-img">
+                    <div class="card-img-overlay"></div>
+                </div>
+                <div class="card-content">
+                    <h3 class="card-title">ApexPizza</h3>
+                    <p class="card-desc">Аппетитный темный лендинг доставки неаполитанской пиццы из дровяной печи с пламенными акцентами.</p>
+                    <ul class="feature-list">
+                        <li class="feature-item">Интерактивная корзина покупок (Drawer)</li>
+                        <li class="feature-item">Динамический расчет доставки (бесплатно от 1500₽)</li>
+                        <li class="feature-item">Блокировка пустых заказов с подсказками</li>
+                    </ul>
+                    <a href="./demo-apexpizza/index.html" target="_blank" class="card-btn">Открыть демо</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2026 Разработано специально для портфолио фрилансера на Kwork.</p>
+            <p>Уникальный чистый код без лишних библиотек.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

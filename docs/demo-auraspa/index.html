@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuraSpa — Премиальный спа-салон и велнес-центр в Москве</title>
+    <meta name="description" content="Элитный спа-салон AuraSpa. Авторские массажи, уходовые спа-программы, профессиональные мастера с медицинским образованием. Погрузитесь в атмосферу релакса.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">AURA<span>SPA</span></a>
+            
+            <button class="nav-toggle" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#specialists">Мастера</a></li>
+                    <li><a href="#calc">Конструктор спа-дня</a></li>
+                    <li><a href="#packages">Спа-пакеты</a></li>
+                    <li><a href="#booking">Онлайн запись</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <a href="#booking" class="btn btn-secondary" style="padding: 8px 20px; font-size: 0.85rem;">Записаться</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero" style="background-image: url('assets/spa_hero.png');">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">Элитный спа-салон в центре столицы</div>
+                    <h1>Обретите гармонию <span>разума и тела</span></h1>
+                    <p>Профессиональные ритуалы массажа, глубокий уход за кожей и атмосфера полной тишины. Избавьтесь от стресса мегаполиса в руках наших лучших мастеров.</p>
+                    <div class="hero-btns">
+                        <a href="#calc" class="btn btn-primary">Собрать спа-день</a>
+                        <a href="#packages" class="btn btn-secondary">Наши спа-пакеты</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Specialists Selection Section -->
+        <section id="specialists" class="specialists">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Искусство заботы</span>
+                    <h2>Наши ведущие специалисты</h2>
+                    <p>Все мастера AuraSpa имеют высшее медицинское/физиотерапевтическое образование и международные сертификаты CIDESCO. Выберите своего терапевта.</p>
+                </div>
+                
+                <div class="specialists-grid">
+                    <!-- Master 1 -->
+                    <div class="specialist-card active" data-master-id="elena">
+                        <div class="master-avatar-wrapper">
+                            <img src="assets/spa_master1.png" alt="Елена Смирнова" class="master-avatar">
+                        </div>
+                        <h3 class="master-name">Елена Смирнова</h3>
+                        <div class="master-role">Массажист-терапевт</div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">Специализируется на глубоких мышечных и антистресс техниках массажа. Опыт 8 лет.</p>
+                        <div class="master-rating">★ 5.0 (94 отзыва)</div>
+                    </div>
+                    
+                    <!-- Master 2 -->
+                    <div class="specialist-card" data-master-id="anna">
+                        <div class="master-avatar-wrapper">
+                            <img src="assets/spa_master2.png" alt="Анна Кузнецова" class="master-avatar">
+                        </div>
+                        <h3 class="master-name">Анна Кузнецова</h3>
+                        <div class="master-role">Косметолог-эстетист</div>
+                        <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 15px;">Эксперт в области омолаживающих ритуалов для лица, массажа Кобидо и пилингов. Опыт 6 лет.</p>
+                        <div class="master-rating">★ 4.9 (112 отзывов)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Program Builder Calculator -->
+        <section id="calc" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Интерактивный конструктор</span>
+                    <h2>Создайте свой спа-сеанс</h2>
+                    <p>Кликните по карточке мастера выше, выберите одну или несколько процедур, и система автоматически рассчитает общее время спа-сеанса и стоимость.</p>
+                </div>
+                
+                <div class="calc-layout">
+                    <!-- Left: Checklist options -->
+                    <div>
+                        <h3 class="calc-title">Услуги выбранного мастера:</h3>
+                        <div class="services-checklist">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Sticky Result -->
+                    <div>
+                        <div class="calc-result-card">
+                            <div>
+                                <div class="result-total-label">Стоимость программы:</div>
+                                <div class="result-price-display" id="calc-total-price">0 ₽</div>
+                            </div>
+                            
+                            <div class="result-details-list">
+                                <div class="result-row">
+                                    <span>Ваш терапевт:</span>
+                                    <span id="summary-master-name">Елена Смирнова</span>
+                                </div>
+                                <div class="result-row">
+                                    <span>Общее время:</span>
+                                    <span id="summary-duration">0 мин.</span>
+                                </div>
+                                <div class="result-row">
+                                    <span>Тип посещения:</span>
+                                    <span>Индивидуальное</span>
+                                </div>
+                            </div>
+                            
+                            <a href="#booking" class="btn btn-primary" style="width: 100%;">Забронировать визит</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pre-set Spa Packages Section -->
+        <section id="packages" class="packages">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Популярное решение</span>
+                    <h2>Готовые Спа-пакеты</h2>
+                    <p>Комплексные оздоровительные ритуалы, составленные нашими специалистами для достижения максимального расслабления.</p>
+                </div>
+                
+                <div class="packages-grid">
+                    <!-- Package 1 -->
+                    <div class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="assets/spa_massage.png" alt="Спа-пакет Гармония севера" class="package-img">
+                        </div>
+                        <div class="package-info">
+                            <h3 class="package-title">Спа-пакет «Гармония севера»</h3>
+                            <p class="package-description">Расслабляющий массаж теплыми вулканическими камнями, хвойный пилинг тела и чаепитие из сибирских трав. 90 минут отдыха.</p>
+                            <div class="package-footer">
+                                <div class="package-price">6 500 ₽</div>
+                                <a href="#booking" class="btn btn-secondary" style="padding: 8px 18px; font-size: 0.75rem;">Забронировать</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Package 2 -->
+                    <div class="package-card">
+                        <div class="package-img-wrapper">
+                            <img src="assets/spa_hero.png" alt="Спа-пакет Антистресс" class="package-img">
+                        </div>
+                        <div class="package-info">
+                            <h3 class="package-title">Спа-пакет «Антистресс релакс»</h3>
+                            <p class="package-description">Авторский омолаживающий массаж лица, увлажняющая маска с экстрактами водорослей и лимфодренажный массаж ног. 120 минут.</p>
+                            <div class="package-footer">
+                                <div class="package-price">8 500 ₽</div>
+                                <a href="#booking" class="btn btn-secondary" style="padding: 8px 18px; font-size: 0.75rem;">Забронировать</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Online Booking Form Section -->
+        <section id="booking" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-soft);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Онлайн бронирование</span>
+                    <h2>Запишитесь на визит</h2>
+                    <p>Заполните форму, и администратор AuraSpa перезвонит вам в течение 10 минут для подтверждения брони и записи.</p>
+                </div>
+                
+                <div class="booking-form-wrapper">
+                    <form>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Ваше имя *</label>
+                                <input type="text" class="form-input" placeholder="Имя" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Номер телефона *</label>
+                                <input type="tel" class="form-input" placeholder="Телефон" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Желаемый специалист</label>
+                                <select class="form-input" id="booking-master">
+                                    <option value="elena">Елена Смирнова (Массаж)</option>
+                                    <option value="anna">Анна Кузнецова (Косметология)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Дата посещения</label>
+                                <input type="date" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Пожелания к визиту (необязательно)</label>
+                            <textarea class="form-input" style="min-height: 100px; resize: vertical;" placeholder="Например: хочу подарочный сертификат, парный массаж..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px;">Подтвердить бронирование</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <a href="#" class="logo">AURA<span>SPA</span></a>
+            
+            <div class="footer-links">
+                <a href="#specialists">Мастера</a>
+                <a href="#calc">Конструктор</a>
+                <a href="#packages">Спа-пакеты</a>
+            </div>
+            
+            <p style="color: var(--text-muted);">© 2026 AURASPA. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

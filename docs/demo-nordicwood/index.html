@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NordicWood — Строительство скандинавских каркасных домов под ключ</title>
+    <meta name="description" content="Энергоэффективные каркасные дома по индивидуальным проектам от компании NordicWood. Честные цены, премиум дизайн, сдача объекта за 3 месяца.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header / Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                Nordic<span>Wood</span>
+            </a>
+            
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#about" class="active">О технологии</a></li>
+                    <li><a href="#portfolio">Наши проекты</a></li>
+                    <li><a href="#calc">Калькулятор</a></li>
+                    <li><a href="#reviews">Отзывы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <button class="theme-toggle" aria-label="Сменить тему оформления">
+                    <!-- Icon will be injected via Javascript -->
+                </button>
+                <a href="#calc" class="btn btn-secondary" style="padding: 8px 18px; font-size: 0.85rem;">Рассчитать проект</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero" style="background-image: url('assets/house_hero.png');">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        <span class="dot"></span>
+                        Строительство каркасных домов премиум-класса
+                    </div>
+                    <h1>Создаем дома с <span>северным характером</span> и теплым сердцем</h1>
+                    <p>Проектируем и строим экологичные энергоэффективные дома по скандинавским стандартам качества. Гарантия фиксированной стоимости и сдачи в срок от 90 дней.</p>
+                    <div class="hero-btns">
+                        <a href="#calc" class="btn btn-primary">Рассчитать стоимость</a>
+                        <a href="#portfolio" class="btn btn-secondary">Смотреть проекты</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="about" class="features">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Почему NordicWood</span>
+                    <h2>Стандарты качества в каждой детали</h2>
+                    <p>Мы не просто строим стены. Мы создаем комфортное пространство для жизни вашей семьи, используя лучшие материалы и передовые технологии.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <!-- Card 1 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+                            </svg>
+                        </div>
+                        <h3>Сухая строганная доска</h3>
+                        <p>Используем только калиброванную доску камерной сушки. Это исключает усадку, деформацию каркаса и появление щелей со временем.</p>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            </svg>
+                        </div>
+                        <h3>Энергоэффективность А+</h3>
+                        <p>Сверхтеплое перекрестное утепление (200-250 мм) каменной ватой Knauf. Снижает затраты на отопление дома зимой более чем на 40%.</p>
+                    </div>
+                    
+                    <!-- Card 3 -->
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                            </svg>
+                        </div>
+                        <h3>Индивидуальный дизайн</h3>
+                        <p>Архитектор адаптирует планировку и внешний вид фасада под ваш участок, стороны света и личные пожелания вашей семьи.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio / Catalog Section -->
+        <section id="portfolio" class="portfolio" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Наше портфолио</span>
+                    <h2>Готовые проекты коттеджей</h2>
+                    <p>Выберите подходящий проект и настройте его под свои нужды. Мы строим как компактные загородные дачи, так и большие виллы.</p>
+                </div>
+                
+                <div class="portfolio-filters">
+                    <button class="filter-btn active" data-filter="all">Все проекты</button>
+                    <button class="filter-btn" data-filter="1floor">1 этаж</button>
+                    <button class="filter-btn" data-filter="2floor">2 этажа</button>
+                </div>
+                
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="project-card" data-category="1floor">
+                        <div class="project-img-wrapper">
+                            <img src="assets/house_project1.png" alt="Коттедж Lumi" class="project-img">
+                            <span class="project-badge">1 ЭТАЖ</span>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-header">
+                                <h3 class="project-title">Коттедж «Lumi»</h3>
+                                <div class="project-price">от 4 800 000 ₽</div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 20px;">Стильный и компактный дом в скандинавском стиле с просторной крытой террасой и панорамными окнами в пол.</p>
+                            <div class="project-features">
+                                <span>Площадь: <strong>120 м²</strong></span>
+                                <span>Спальни: <strong>3</strong></span>
+                                <span>Срок: <strong>75 дней</strong></span>
+                            </div>
+                            <a href="#calc" class="btn btn-secondary" style="width: 100%;">Рассчитать индивидуально</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Project 2 -->
+                    <div class="project-card" data-category="2floor">
+                        <div class="project-img-wrapper">
+                            <img src="assets/house_project2.png" alt="Вилла Aalto" class="project-img">
+                            <span class="project-badge">2 ЭТАЖА</span>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-header">
+                                <h3 class="project-title">Вилла «Aalto»</h3>
+                                <div class="project-price">от 7 400 000 ₽</div>
+                            </div>
+                            <p style="color: var(--text-secondary); margin-bottom: 20px;">Просторная двухэтажная вилла для большой семьи с мастер-спальней, вторым светом в гостиной и встроенной сауной.</p>
+                            <div class="project-features">
+                                <span>Площадь: <strong>185 м²</strong></span>
+                                <span>Спальни: <strong>4</strong></span>
+                                <span>Срок: <strong>95 дней</strong></span>
+                            </div>
+                            <a href="#calc" class="btn btn-secondary" style="width: 100%;">Рассчитать индивидуально</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interior Showcase Section -->
+        <section class="interior-showcase" style="padding: 100px 20px; background-size: cover; background-position: center; background-image: linear-gradient(rgba(10,13,20,0.85), rgba(10,13,20,0.85)), url('assets/house_interior.png'); background-attachment: fixed;">
+            <div class="container" style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 50px; align-items: center;">
+                <div style="z-index: 2;">
+                    <span class="subtitle" style="color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em;">Внутреннее качество</span>
+                    <h2 style="font-size: 2.5rem; margin: 15px 0 25px; color: var(--text-primary);">Интерьеры, в которых хочется остаться навсегда</h2>
+                    <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.05rem;">Каждый наш дом комплектуется качественной черновой отделкой с разводкой скрытой инженерии по финским технологиям. Никаких торчащих проводов или труб. Вы получаете ровные полы и стены, полностью готовые к любому финальному покрытию.</p>
+                    <ul style="list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; color: var(--text-primary); font-weight: 500;">
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent); font-size: 1.2rem;">✓</span> Скрытая разводка электрики
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent); font-size: 1.2rem;">✓</span> Водяной теплый пол
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent); font-size: 1.2rem;">✓</span> Звукоизоляция перекрытий
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 10px;">
+                            <span style="color: var(--accent); font-size: 1.2rem;">✓</span> Вентиляция с рекуперацией
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Calculator Section -->
+        <section id="calc" class="calculator">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Калькулятор проекта</span>
+                    <h2>Рассчитайте стоимость онлайн</h2>
+                    <p>Задайте параметры будущего дома и моментально узнайте ориентировочную стоимость материалов и строительных работ.</p>
+                </div>
+                
+                <div class="calc-layout">
+                    <!-- Left Column: Inputs -->
+                    <div>
+                        <h3 class="calc-title">Параметры дома</h3>
+                        
+                        <!-- Area Slider -->
+                        <div class="calc-group">
+                            <div class="calc-label">
+                                <span>Площадь дома</span>
+                                <span><span id="calc-area-val">120</span> м²</span>
+                            </div>
+                            <input type="range" id="calc-area" class="range-slider" min="30" max="250" value="120" step="5">
+                        </div>
+                        
+                        <!-- Floors Selector -->
+                        <div class="calc-group calc-floors">
+                            <div class="calc-label">Этажность</div>
+                            <div class="options-grid">
+                                <div class="option-card active" data-val="1">
+                                    <h4>1 Этаж</h4>
+                                    <p>Практично и уютно</p>
+                                </div>
+                                <div class="option-card" data-val="2">
+                                    <h4>2 Этажа</h4>
+                                    <p>Второй свет и простор</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Finish Level Selector -->
+                        <div class="calc-group calc-finish">
+                            <div class="calc-label">Комплектация</div>
+                            <div class="options-grid">
+                                <div class="option-card active" data-val="loop">
+                                    <h4>Теплый контур</h4>
+                                    <p>Стены, окна, кровля</p>
+                                </div>
+                                <div class="option-card" data-val="prep">
+                                    <h4>Под чистовую</h4>
+                                    <p>Проводка, разводка труб</p>
+                                </div>
+                                <div class="option-card" data-val="turnkey">
+                                    <h4>Под ключ</h4>
+                                    <p>Готовый ремонт и заезд</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right Column: Results -->
+                    <div class="calc-result">
+                        <div>
+                            <div class="calc-result-title">Предварительный расчет стоимости:</div>
+                            <div class="calc-price-display" id="calc-total-price">4 560 000 ₽</div>
+                        </div>
+                        
+                        <div class="calc-summary">
+                            <div class="calc-summary-item">
+                                <span>Площадь:</span>
+                                <span id="summary-area">120 м²</span>
+                            </div>
+                            <div class="calc-summary-item">
+                                <span>Этажность:</span>
+                                <span id="summary-floors">1 этаж</span>
+                            </div>
+                            <div class="calc-summary-item">
+                                <span>Комплектация:</span>
+                                <span id="summary-finish">Теплый контур</span>
+                            </div>
+                        </div>
+                        
+                        <a href="#contacts" class="btn btn-primary" style="width: 100%;">Зафиксировать цену проекта</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reviews Slider Section -->
+        <section id="reviews" class="reviews" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Отзывы</span>
+                    <h2>Что говорят наши заказчики</h2>
+                    <p>Мы строим доверие с самого первого звонка. Вот реальные отзывы семей, которые уже живут в наших домах.</p>
+                </div>
+                
+                <div class="reviews-container">
+                    <div class="reviews-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="reviewer-name">Дмитрий и Анна</div>
+                                <div class="reviewer-role">Заказчики проекта «Lumi»</div>
+                                <div class="review-text">«Построили дом за 75 дней! Очень переживали за сроки, но бригада работала даже с опережением графика. Качество бруса и утеплителя отличное, зимой в доме невероятно тепло, а счет за электричество не превышает стоимость трехкомнатной квартиры. Большое спасибо архитектору за планировку!»</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Slide 2 -->
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="reviewer-name">Александр Новиков</div>
+                                <div class="reviewer-role">Заказчик проекта «Aalto»</div>
+                                <div class="review-text">«Заказывали индивидуальный проект виллы Aalto со встроенной баней на первом этаже. Исполнение на высоте: скрытая проводка сделана аккуратно, вентиляция работает бесшумно. Калькулятор на сайте выдал цену, которая в итоге разошлась с финальным договором всего на 2%. Честный подход!»</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-controls">
+                        <button class="slider-btn prev" aria-label="Предыдущий отзыв">←</button>
+                        <button class="slider-btn next" aria-label="Следующий отзыв">→</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact/Lead Capture Section -->
+        <section id="contacts" class="contacts">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Связаться с нами</span>
+                    <h2>Начните строить мечту сегодня</h2>
+                    <p>Оставьте контакты, и наш архитектор бесплатно проконсультирует вас по проекту, а также поможет рассчитать смету под ваш бюджет.</p>
+                </div>
+                
+                <div class="contacts-grid">
+                    <!-- Contact details -->
+                    <div class="contact-info-panel">
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-details">
+                                <h4>Наш офис:</h4>
+                                <p>г. Москва, ул. Ленина, д. 45, офис 302</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">📞</div>
+                            <div class="contact-details">
+                                <h4>Телефон для связи:</h4>
+                                <p>+7 (999) 123-45-67</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-details">
+                                <h4>Электронная почта:</h4>
+                                <p>info@nordicwood.ru</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lead Capture Form -->
+                    <form class="lead-form">
+                        <div class="form-group">
+                            <label class="form-label">Ваше имя *</label>
+                            <input type="text" class="form-input" placeholder="Иван Иванов" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Номер телефона *</label>
+                            <input type="tel" class="form-input" placeholder="+7 (999) 000-00-00" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Комментарий к проекту (необязательно)</label>
+                            <textarea class="form-input" placeholder="Например: площадь около 100 кв.м, 1 этаж, нужен септик..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px;">Получить бесплатный расчет</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                Nordic<span>Wood</span>
+            </a>
+            
+            <div class="footer-links">
+                <a href="#about">О технологии</a>
+                <a href="#portfolio">Проекты</a>
+                <a href="#calc">Калькулятор</a>
+            </div>
+            
+            <p style="font-size: 0.85rem; color: var(--text-muted);">© 2026 NordicWood. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

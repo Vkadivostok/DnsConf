@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApexDetailing — Студия премиального детейлинга автомобилей</title>
+    <meta name="description" content="Услуги детейлинга премиум-класса в Москве. Полировка, керамика 9H, оклейка бронирующей полиуретановой пленкой, химчистка салона. Быстрые сроки, фиксированные цены.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                APEX<span>DETAILING</span>
+            </a>
+            
+            <button class="nav-toggle" aria-label="Открыть меню">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <nav>
+                <ul>
+                    <li><a href="#slider-show">До/После</a></li>
+                    <li><a href="#services">Калькулятор</a></li>
+                    <li><a href="#gallery">Наши работы</a></li>
+                    <li><a href="#booking">Запись</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-controls">
+                <a href="#booking" class="btn btn-primary">Записаться</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="hero" style="background-image: url('assets/detailing_hero.png');">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge">
+                        Premium detailing studio
+                    </div>
+                    <h1>Вернем вашему автомобилю <span>выставочный блеск</span></h1>
+                    <p>Профессиональный детейлинг в Москве. Защитные полиуретановые пленки, полировка кузова, премиум-керамика и химчистка. Результат за 24 часа с гарантией до 5 лет.</p>
+                    <div class="hero-btns">
+                        <a href="#services" class="btn btn-primary">Рассчитать стоимость</a>
+                        <a href="#slider-show" class="btn btn-secondary">Сравнение До/После</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Before / After Slider Section -->
+        <section id="slider-show" class="slider-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Результаты нашей работы</span>
+                    <h2>Интерактивное сравнение ЛКП</h2>
+                    <p>Перетаскивайте ползунок в центре изображения, чтобы сравнить состояние лакокрасочного покрытия кузова до восстановительной полировки (слева) и после нанесения защитной нанокерамики (справа).</p>
+                </div>
+
+                <!-- Slider Widget -->
+                <div class="before-after-container">
+                    <!-- After Image (Background) -->
+                    <div class="image-after">
+                        <img src="assets/detailing_after.png" alt="После полировки кузова">
+                    </div>
+                    
+                    <!-- Before Image (Resizable Overlay) -->
+                    <div class="image-before">
+                        <img src="assets/detailing_before.png" alt="До полировки кузова">
+                    </div>
+                    
+                    <!-- Drag Bar -->
+                    <div class="drag-handle">
+                        <div class="drag-button">⇄</div>
+                    </div>
+                    
+                    <!-- Badges -->
+                    <span class="slider-label label-before">До полировки</span>
+                    <span class="slider-label label-after">После APEX</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services & Calculator Section -->
+        <section id="services" class="calculator">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Онлайн расчет</span>
+                    <h2>Стоимость детейлинг услуг</h2>
+                    <p>Выберите класс вашего автомобиля и отметьте интересующие вас услуги детейлинга. Стоимость пересчитается мгновенно.</p>
+                </div>
+                
+                <div class="calc-layout">
+                    <!-- Left: Inputs -->
+                    <div class="calc-panel">
+                        <!-- Car Class Selector -->
+                        <h3 class="calc-title">1. Класс вашего автомобиля</h3>
+                        <div class="car-class-selector">
+                            <div class="class-card active" data-class="sedan" data-mult="1.0">
+                                <!-- Sedan Icon -->
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 15h1c.6 0 1-.4 1-1v-2c0-1.7-1.3-3-3-3H6c-1.7 0-3 1.3-3 3v2c0 .6.4 1 1 1h1c0 1.7 1.3 3 3 3s3-1.3 3-3h2c0 1.7 1.3 3 3 3s3-1.3 3-3zm-11 2c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm9 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
+                                </svg>
+                                <h4>Седан / Купе</h4>
+                            </div>
+                            
+                            <div class="class-card" data-class="crossover" data-mult="1.25">
+                                <!-- Crossover Icon -->
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19.5 14h.5c.3 0 .5-.2.5-.5v-1.5c0-1.4-.9-2.6-2.2-2.9l-2-1.5c-.7-.5-1.5-.7-2.3-.7H10c-.8 0-1.6.2-2.3.7l-2 1.5C4.4 9.4 3.5 10.6 3.5 12v1.5c0 .3.2.5.5.5h.5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5h5c0 1.4 1.1 2.5 2.5 2.5s2.5-1.1 2.5-2.5zm-12.5 1.5c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm10 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
+                                </svg>
+                                <h4>Кроссовер</h4>
+                            </div>
+                            
+                            <div class="class-card" data-class="suv" data-mult="1.5">
+                                <!-- SUV / Large Van Icon -->
+                                <svg fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M19 13.5c0 1.4 1.1 2.5 2.5 2.5V11c-1.4 0-2.5 1.1-2.5 2.5zm-14 0c0-1.4-1.1-2.5-2.5-2.5v5c1.4 0 2.5-1.1 2.5-2.5zm11.5 2.5h-5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5H6c0 1.4-1.1 2.5-2.5 2.5v1h17v-1c-1.4 0-2.5-1.1-2.5-2.5zm-10 1c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1zm7.5 0c-.6 0-1-.4-1-1s.4-1 1-1 1 .4 1 1-.4 1-1 1z"/>
+                                </svg>
+                                <h4>Внедорожник / Минивэн</h4>
+                            </div>
+                        </div>
+                        
+                        <!-- Service checklist -->
+                        <h3 class="calc-title">2. Выберите услуги</h3>
+                        <div class="services-list">
+                            <!-- Item 1 -->
+                            <div class="service-item active" data-price="2500">
+                                <div class="service-checkbox-wrapper">
+                                    <div class="custom-checkbox"></div>
+                                    <div>
+                                        <div class="service-name">Трехфазная детейлинг-мойка</div>
+                                        <div class="service-desc">Деликатная мойка кузова с очисткой проемов, дисков и нанесением кварцевого консерванта.</div>
+                                    </div>
+                                </div>
+                                <div class="service-price">2 500 ₽</div>
+                            </div>
+                            
+                            <!-- Item 2 -->
+                            <div class="service-item active" data-price="12000">
+                                <div class="service-checkbox-wrapper">
+                                    <div class="custom-checkbox"></div>
+                                    <div>
+                                        <div class="service-name">Восстановительная полировка кузова</div>
+                                        <div class="service-desc">Устранение до 95% царапин, паутинок и матовости лака, возвращение зеркального блеска.</div>
+                                    </div>
+                                </div>
+                                <div class="service-price">12 000 ₽</div>
+                            </div>
+                            
+                            <!-- Item 3 -->
+                            <div class="service-item" data-price="18000">
+                                <div class="service-checkbox-wrapper">
+                                    <div class="custom-checkbox"></div>
+                                    <div>
+                                        <div class="service-name">Керамическое покрытие кузова (2 слоя 9H)</div>
+                                        <div class="service-desc">Защита от реагентов, ультрафиолета, мощный гидрофобный эффект и глубина цвета.</div>
+                                    </div>
+                                </div>
+                                <div class="service-price">18 000 ₽</div>
+                            </div>
+                            
+                            <!-- Item 4 -->
+                            <div class="service-item" data-price="65000">
+                                <div class="service-checkbox-wrapper">
+                                    <div class="custom-checkbox"></div>
+                                    <div>
+                                        <div class="service-name">Бронирование зон риска полиуретановой пленкой</div>
+                                        <div class="service-desc">Оклейка переднего бампера, капота, фар и зеркал антигравийной пленкой (190 микрон).</div>
+                                    </div>
+                                </div>
+                                <div class="service-price">65 000 ₽</div>
+                            </div>
+                            
+                            <!-- Item 5 -->
+                            <div class="service-item" data-price="7500">
+                                <div class="service-checkbox-wrapper">
+                                    <div class="custom-checkbox"></div>
+                                    <div>
+                                        <div class="service-name">Премиум химчистка салона</div>
+                                        <div class="service-desc">Полный разбор салона, глубокая очистка кожи, алькантары и ковролина с обработкой паром.</div>
+                                    </div>
+                                </div>
+                                <div class="service-price">7 500 ₽</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Right: Results Card -->
+                    <div>
+                        <div class="calc-result-card">
+                            <div>
+                                <div class="result-price-label">Предварительный итог:</div>
+                                <div class="result-price" id="calc-total-price">14 500 ₽</div>
+                            </div>
+                            
+                            <div class="result-details">
+                                <div class="detail-row">
+                                    <span>Класс автомобиля:</span>
+                                    <span id="summary-class">Седан / Купе</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Выбрано услуг:</span>
+                                    <span id="summary-services-count">2 шт.</span>
+                                </div>
+                                <div class="detail-row">
+                                    <span>Срок работы:</span>
+                                    <span>от 24 часов</span>
+                                </div>
+                            </div>
+                            
+                            <a href="#booking" class="btn btn-primary" style="width: 100%;">Забронировать время</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Portfolio Section -->
+        <section id="gallery" style="background-color: var(--bg-secondary);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Портфолио</span>
+                    <h2>Наши последние работы</h2>
+                    <p>Взгляните на результаты нашей работы. В работе мы используем только качественную автохимию Koch, Leraton и премиальные пленки SunMax.</p>
+                </div>
+                
+                <div class="gallery-grid">
+                    <!-- Photo 1 -->
+                    <div class="gallery-item">
+                        <img src="assets/detailing_hero.png" alt="Восстановление Porsche 911">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-text">
+                                <h4>Porsche 911 Carrera</h4>
+                                <p>Абразивная полировка + Керамика</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Photo 2 -->
+                    <div class="gallery-item">
+                        <img src="assets/detailing_after.png" alt="Полировка кузова спорткара">
+                        <div class="gallery-overlay">
+                            <div class="gallery-overlay-text">
+                                <h4>Идеальное отражение</h4>
+                                <p>Керамика Everglass 9H</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Lead Form -->
+        <section id="booking" class="booking-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="subtitle">Онлайн запись</span>
+                    <h2>Запишитесь на детейлинг</h2>
+                    <p>Оставьте ваши контактные данные, и мы свяжемся с вами для согласования удобного времени и фиксации стоимости со скидкой 10%.</p>
+                </div>
+                
+                <form class="booking-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Ваше имя *</label>
+                            <input type="text" class="form-input" placeholder="Имя" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Номер телефона *</label>
+                            <input type="tel" class="form-input" placeholder="Телефон" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Дата посещения</label>
+                            <input type="date" class="form-input">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Удобное время</label>
+                            <input type="time" class="form-input">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Марка и модель автомобиля</label>
+                        <input type="text" class="form-input" placeholder="Например: BMW M5 F90">
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary" style="width: 100%; height: 50px;">Подтвердить запись</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <a href="#" class="logo">
+                <div class="logo-icon"></div>
+                APEX<span>DETAILING</span>
+            </a>
+            
+            <div class="footer-links">
+                <a href="#slider-show">До/После</a>
+                <a href="#services">Калькулятор</a>
+                <a href="#gallery">Портфолио</a>
+            </div>
+            
+            <p style="color: var(--text-muted);">© 2026 APEX DETAILING. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
