@@ -8,7 +8,7 @@ on:
       dry_run:
         description: 'Read-only NextDNS check; do not make changes'
         type: boolean
-        default: false
+        default: true
 
 jobs:
   build:
@@ -16,7 +16,7 @@ jobs:
     environment: DNS
 
     env:
-      NEXTDNS_DRY_RUN: ${{ inputs.dry_run || 'false' }}
+      NEXTDNS_DRY_RUN: ${{ (github.event_name == 'workflow_dispatch' && toJSON(inputs.dry_run) == 'false') && 'false' || 'true' }}
       DNS: ${{ vars.DNS }}
       BLOCK: ${{ vars.BLOCK }}
       REDIRECT: ${{ vars.REDIRECT }}
@@ -44,3 +44,4 @@ jobs:
         run: |
           echo "Starting application..."
           java --enable-preview -jar target/dns-block-and-redirect-configurer-1.0-SNAPSHOT.jar
+
