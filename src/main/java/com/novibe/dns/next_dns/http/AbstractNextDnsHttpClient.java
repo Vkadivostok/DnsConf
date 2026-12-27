@@ -1,11 +1,21 @@
 package com.novibe.dns.next_dns.http;
 
 import com.novibe.common.HttpRequestSender;
+import com.novibe.common.base_structures.Jsonable;
+import com.novibe.common.config.NextDnsRunMode;
 import com.novibe.common.exception.DnsHttpError;
 import com.novibe.common.exception.ProcessException;
 import com.novibe.common.util.Log;
 
 public abstract class AbstractNextDnsHttpClient extends HttpRequestSender {
+
+    @Override
+    protected <T, R extends Jsonable> T sendRequest(String method, String path, R body, Class<T> responseBody) {
+        if (!GET.equals(method) && NextDnsRunMode.isReadOnly()) {
+            throw new ProcessException("NextDNS write blocked in read-only mode; no changes made.");
+        }
+        return super.sendRequest(method, path, body, responseBody);
+    }
 
     protected abstract String path();
 

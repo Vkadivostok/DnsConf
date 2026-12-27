@@ -2,6 +2,7 @@ package com.novibe;
 
 
 import com.novibe.common.DnsTaskRunner;
+import com.novibe.common.config.NextDnsRunMode;
 import com.novibe.common.base_structures.DnsProfile;
 import com.novibe.common.exception.ProcessException;
 import com.novibe.common.util.EnvParser;
@@ -27,7 +28,7 @@ public class App {
         for (DnsProfile dnsProfile : dnsProfiles) {
             AnnotationConfigApplicationContext currentContext = null;
             try {
-                if (Boolean.parseBoolean(System.getenv("NEXTDNS_DRY_RUN")) && !"NEXTDNS".equals(dnsProfile.dnsProvider())) {
+                if (NextDnsRunMode.isReadOnly() && !"NEXTDNS".equals(dnsProfile.dnsProvider())) {
                     throw new ProcessException("Dry run is supported only for NextDNS; no changes made.");
                 }
                 currentContext = loadProfileContext(dnsProfile);

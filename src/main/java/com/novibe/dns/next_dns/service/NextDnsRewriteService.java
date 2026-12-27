@@ -1,6 +1,7 @@
 package com.novibe.dns.next_dns.service;
 
 import com.novibe.common.data_sources.HostsOverrideListsLoader;
+import com.novibe.common.config.NextDnsRunMode;
 import com.novibe.common.exception.ProcessException;
 import com.novibe.common.service.ExcludeRedirectCheckService;
 import com.novibe.common.util.Log;
@@ -39,7 +40,7 @@ public class NextDnsRewriteService {
         Log.io("Fetching existing rewrites from NextDNS");
         var existing = nextDnsRewriteClient.fetchRewrites();
         var result = plan(existing, overrides, excludeRedirectCheckService::shouldExclude);
-        if (Boolean.parseBoolean(System.getenv("NEXTDNS_DRY_RUN"))) {
+        if (NextDnsRunMode.isReadOnly()) {
             long candidates = countSameAnswerDescendants(existing, result);
             Log.common("Rewrite audit: same-answer descendant candidates=%s, projected if validated=%s"
                     .formatted(candidates, result.finalCount() - candidates));

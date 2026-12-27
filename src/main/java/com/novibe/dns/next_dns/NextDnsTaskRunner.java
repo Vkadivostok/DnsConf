@@ -1,6 +1,8 @@
 package com.novibe.dns.next_dns;
 
 import com.novibe.common.DnsTaskRunner;
+import com.novibe.common.config.NextDnsProfileSources;
+import com.novibe.common.config.NextDnsRunMode;
 import com.novibe.common.exception.ProcessException;
 import com.novibe.common.util.EnvParser;
 import com.novibe.common.util.Log;
@@ -28,8 +30,9 @@ public class NextDnsTaskRunner extends DnsTaskRunner {
 
     @Override
     protected void process() {
+        boolean readOnly = NextDnsRunMode.isReadOnly();
         List<String> blockSources = EnvParser.parse(BLOCK);
-        List<String> rewriteSources = EnvParser.parse(REDIRECT);
+        List<String> rewriteSources = NextDnsProfileSources.redirects(dnsProfile.clientId(), REDIRECT);
         if (blockSources.isEmpty() && rewriteSources.isEmpty()) {
             throw new ProcessException("No list sources configured; no changes made.");
         }
@@ -54,7 +57,7 @@ public class NextDnsTaskRunner extends DnsTaskRunner {
             Log.common("Denylist plan: add=" + blocks.size());
         }
 
-        if (Boolean.parseBoolean(System.getenv("NEXTDNS_DRY_RUN"))) {
+        if (readOnly) {
             Log.common("Dry run: no NextDNS changes made.");
             return;
         }
